@@ -26,19 +26,64 @@ gtc-shorts-ai/
 └── clips/                    # Rendered 9:16 MP4 Shorts (temporary)
 ```
 
-## Setup (Linux / Fedora)
+## Setup
 
-1. **System dependencies:** Install `ffmpeg` and Python 3.12+.
-2. **Virtual environment & packages:**
+### Ubuntu / Linux
+
+1. **Install `ffmpeg` and Python 3.12+:**
+   ```bash
+   sudo apt update
+   sudo apt install -y ffmpeg python3-venv python3-pip
+   ```
+2. **Create and activate the virtual environment:**
    ```bash
    python3 -m venv .venv
    source .venv/bin/activate
+   ```
+3. **Install Python dependencies:**
+   ```bash
+   pip install --upgrade pip
    pip install yt-dlp faster-whisper google-api-python-client google-auth-oauthlib
    ```
-3. **Google Cloud & YouTube Data API v3:**
-   - Enable **YouTube Data API v3** in your Google Cloud project.
-   - Configure the OAuth consent screen and add your channel/account email under **Test users** while in Testing mode.
-   - Create a **Desktop app** OAuth client ID and save it as `secrets/client_secret.json`.
+4. **Verify `ffmpeg` and `secrets/`:**
+   ```bash
+   ffmpeg -version
+   mkdir -p secrets
+   ```
+
+### Windows (PowerShell)
+
+1. **Install Python 3.12+ and `ffmpeg`:**
+   - Install Python from `python.org` (check **Add python.exe to PATH**).
+   - Install `ffmpeg` via `winget`:
+     ```powershell
+     winget install --id Gyan.FFmpeg -e
+     ```
+   - Open a **new** PowerShell window and verify `ffmpeg` is on `PATH`:
+     ```powershell
+     ffmpeg -version
+     ```
+2. **Create and activate the virtual environment:**
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
+   *(If PowerShell blocks activation scripts, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.)*
+3. **Install Python dependencies:**
+   ```powershell
+   python -m pip install --upgrade pip
+   pip install yt-dlp faster-whisper google-api-python-client google-auth-oauthlib
+   ```
+4. **Create the `secrets/` folder:**
+   ```powershell
+   mkdir secrets
+   ```
+
+### Google Cloud & YouTube Data API v3 (Both OSes)
+
+1. Enable **YouTube Data API v3** in your Google Cloud project.
+2. Configure the OAuth consent screen and add your channel/account email under **Test users** while in Testing mode.
+3. Create a **Desktop app** OAuth client ID and save the downloaded JSON as `secrets\client_secret.json` (Windows) or `secrets/client_secret.json` (Ubuntu).
 
 ## Usage
 
