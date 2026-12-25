@@ -1,4 +1,4 @@
-# gtc-shorts-ai
+# auto-shorts-ai
 
 Automated Python pipeline for **Tech News Review** that downloads source videos, plans candidate moments, renders **9:16 vertical YouTube Shorts** with blurred backgrounds, generates per-clip `.srt` captions and hashtags, uploads via **YouTube Data API v3** (defaulting to `private`), and optionally cleans up local media after upload.
 
