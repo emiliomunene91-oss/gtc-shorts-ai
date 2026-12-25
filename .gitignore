@@ -1,0 +1,8 @@
+.venv/
+clips/
+raw_videos/
+work/
+secrets/
+uploaded.txt
+__pycache__/
+*.pyc
